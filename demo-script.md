@@ -48,7 +48,7 @@
 10. Builder et déployer sur Lambda
     ```bash
     sam build --template-file template-hb.yaml
-    sam deploy --template-file template-hb.yaml --guided
+    sam deploy --guided --resolve-image-repos
     ```
 
 11. Tester l'API déployée (récupérer l'URL dans les outputs SAM)
@@ -79,10 +79,11 @@
             )
         }
 
-        return APIGatewayV2Response(
-            statusCode: .ok,
-            body: toRoman(number)
-        )
+        let roman = toRoman(number)
+        let isAscii = event.rawPath.hasSuffix("/ascii")
+        let body = isAscii ? toAsciiArt(roman) : roman
+
+        return APIGatewayV2Response(statusCode: .ok, body: body)
     }
 
     try await runtime.run()
@@ -137,7 +138,7 @@
 
 16. Archiver pour Lambda
     ```bash
-    swift package archive --allow-network-connections docker
+    swift package archive --allow-network-connections docker --products RomanLambda 
     ```
 
 17. Montrer `template-la.yaml` — Runtime `provided.al2023`, CodeUri vers le zip, route HTTP API
