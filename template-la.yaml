@@ -22,6 +22,11 @@ Resources:
           Properties:
             Path: /roman/{number}
             Method: get
+        RomanAscii:
+          Type: HttpApi
+          Properties:
+            Path: /roman/{number}/ascii
+            Method: get
 
 Outputs:
   ApiEndpoint:
