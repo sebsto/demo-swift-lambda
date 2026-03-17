@@ -1,0 +1,29 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: RomanLambda - Swift Lambda with HTTP API
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 256
+
+Resources:
+  RomanLambdaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: bootstrap
+      Runtime: provided.al2023
+      CodeUri: .build/plugins/AWSLambdaPackager/outputs/AWSLambdaPackager/RomanLambda/RomanLambda.zip
+      Architectures:
+        - arm64
+      Events:
+        Roman:
+          Type: HttpApi
+          Properties:
+            Path: /roman/{number}
+            Method: get
+
+Outputs:
+  ApiEndpoint:
+    Description: API Gateway endpoint URL
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"

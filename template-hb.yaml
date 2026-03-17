@@ -1,0 +1,41 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: RomanAPI - Swift Hummingbird on Lambda
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 256
+
+Resources:
+  RomanAPIFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      Architectures:
+        - arm64
+      Events:
+        Health:
+          Type: HttpApi
+          Properties:
+            Path: /health
+            Method: get
+        Roman:
+          Type: HttpApi
+          Properties:
+            Path: /roman/{number}
+            Method: get
+        RomanAscii:
+          Type: HttpApi
+          Properties:
+            Path: /roman/{number}/ascii
+            Method: get
+    Metadata:
+      DockerTag: latest
+      DockerContext: .
+      Dockerfile: Dockerfile
+
+Outputs:
+  ApiEndpoint:
+    Description: API Gateway endpoint URL
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
