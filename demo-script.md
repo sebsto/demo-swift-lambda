@@ -43,6 +43,14 @@
    ```
    C'est tout. Aucun changement dans le code Swift.
 
+   Si il y a une erreur d'athentification `finch`:
+
+   ```sh
+   aws ecr-public get-login-password --region us-east-1 | finch login --username AWS --password-stdin public.ecr.aws
+   finch pull public.ecr.aws/awsguru/aws-lambda-adapter:1.0.0-rc1
+   ```
+
+
 9. Montrer `template-hb.yaml` — PackageType Image, les 3 routes HTTP API, référence au Dockerfile
 
 10. Builder et déployer sur Lambda
